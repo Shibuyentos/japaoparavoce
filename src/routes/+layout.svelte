@@ -7,11 +7,13 @@
 
 	let { data, children }: LayoutProps = $props();
 
-	// O painel tem cabeçalho próprio, em routes/admin/+layout.svelte.
-	const isAdmin = $derived(page.route.id?.startsWith('/admin') ?? false);
+	// O painel e a demonstração têm cabeçalho próprio, no +layout.svelte de cada um.
+	const ownChrome = $derived(
+		page.route.id?.startsWith('/admin') || page.route.id?.startsWith('/demo') || false
+	);
 </script>
 
-{#if isAdmin}
+{#if ownChrome}
 	{@render children()}
 {:else}
 	<a class="skip" href="#conteudo">Pular para o conteúdo</a>
