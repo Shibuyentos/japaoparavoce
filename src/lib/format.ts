@@ -17,8 +17,13 @@ export function formatBrl(cents: number): string {
 	return brlFormat.format(cents / 100);
 }
 
+// Espaço sem quebra entre o número e a unidade, para o "g" não ficar sozinho na linha de baixo.
+const NO_BREAK_SPACE = String.fromCharCode(0xa0);
+
 export function formatWeight(grams: number): string {
-	return grams >= 1000 ? `${kilogramFormat.format(grams / 1000)} kg` : `${grams} g`;
+	return grams >= 1000
+		? `${kilogramFormat.format(grams / 1000)}${NO_BREAK_SPACE}kg`
+		: `${grams}${NO_BREAK_SPACE}g`;
 }
 
 // O peso de um produto é uma faixa estimada para o frete, não o peso exato.
