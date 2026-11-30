@@ -42,20 +42,18 @@
 		display: flex;
 		flex-direction: column;
 		gap: 2px;
-		padding: 16px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--surface);
+		padding-top: 10px;
+		border-top: 2px solid var(--ink);
 	}
 
 	.label {
 		font-size: 0.875rem;
-		font-weight: 600;
+		font-weight: 700;
 		line-height: 1.3;
-		color: var(--ink-soft);
 	}
 
 	.value {
+		font-family: var(--font-display);
 		font-size: 1.75rem;
 		line-height: 1.2;
 	}
@@ -65,7 +63,7 @@
 		align-items: center;
 		gap: 3px;
 		font-size: 0.8125rem;
-		font-weight: 650;
+		font-weight: 700;
 		font-variant-numeric: tabular-nums;
 		color: var(--ink-soft);
 	}

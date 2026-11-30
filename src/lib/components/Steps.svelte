@@ -4,7 +4,8 @@
 	let { steps }: { steps: Step[] } = $props();
 </script>
 
-<!-- Os passos ficam ligados por uma linha: em pé no celular, deitada nas telas largas. -->
+<!-- Os passos ficam ligados por uma linha, como a linha do tempo do pedido: em pé no celular,
+     deitada nas telas largas. -->
 <ol class="steps">
 	{#each steps as step, index (step.title)}
 		<li>
@@ -27,9 +28,9 @@
 	li {
 		position: relative;
 		display: grid;
-		grid-template-columns: 38px 1fr;
-		gap: 16px;
-		padding-bottom: 26px;
+		grid-template-columns: 32px 1fr;
+		gap: 14px;
+		padding-bottom: 22px;
 	}
 
 	li:last-child {
@@ -39,29 +40,29 @@
 	li:not(:last-child)::before {
 		content: '';
 		position: absolute;
-		top: 42px;
-		bottom: 4px;
-		left: 18px;
-		border-left: 1.5px solid var(--blush-strong);
+		top: 32px;
+		bottom: 0;
+		left: 15px;
+		border-left: 2px dashed var(--sakura);
 	}
 
 	.number {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 38px;
-		height: 38px;
-		border: 1.5px solid var(--beni);
+		width: 32px;
+		height: 32px;
+		border: 2px solid var(--beni);
 		border-radius: 50%;
-		background: var(--surface);
-		font-size: 1.0625rem;
-		font-stretch: var(--narrow);
+		font-family: var(--font-display);
+		font-size: 1rem;
 		font-weight: 700;
+		line-height: 1;
 		color: var(--beni);
 	}
 
 	h3 {
-		padding-top: 7px;
+		padding-top: 5px;
 	}
 
 	p {
@@ -84,11 +85,11 @@
 		}
 
 		li:not(:last-child)::before {
-			top: 19px;
+			top: 15px;
 			right: -32px;
 			bottom: auto;
-			left: 50px;
-			border-top: 1.5px solid var(--blush-strong);
+			left: 32px;
+			border-top: 2px dashed var(--sakura);
 			border-left: none;
 		}
 

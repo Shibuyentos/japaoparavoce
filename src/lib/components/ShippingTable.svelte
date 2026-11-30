@@ -54,27 +54,21 @@
 		width: 100%;
 		border-collapse: separate;
 		border-spacing: 0;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--surface);
 		font-size: 0.9375rem;
 	}
 
 	th,
 	td {
-		padding: 12px 14px;
+		padding: 10px 12px;
 		border-bottom: 1px solid var(--line);
 		text-align: right;
 		vertical-align: bottom;
 	}
 
-	tbody tr:last-child > * {
-		border-bottom: none;
-	}
-
 	thead th {
+		border-bottom: 1.5px solid var(--ink);
 		font-size: 0.8125rem;
-		font-weight: 600;
+		font-weight: 700;
 		line-height: 1.3;
 		color: var(--ink-soft);
 	}
@@ -82,12 +76,12 @@
 	th:first-child {
 		position: sticky;
 		left: 0;
-		background: var(--surface);
+		background: var(--paper);
 		text-align: left;
 	}
 
 	tbody th {
-		font-weight: 600;
+		font-weight: 500;
 		white-space: nowrap;
 	}
 

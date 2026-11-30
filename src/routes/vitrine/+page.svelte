@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Info from '@lucide/svelte/icons/info';
 	import Search from '@lucide/svelte/icons/search';
 	import { goto } from '$app/navigation';
 	import CategoryTabs from '#lib/components/CategoryTabs.svelte';
@@ -44,17 +43,22 @@
 <div class="wrap">
 	<header class="page-head">
 		<h1>Vitrine</h1>
-		<p class="lead">
-			Skincare japonês e coreano das lojas do Japão, sempre sob encomenda. O preço é o da etiqueta
-			da loja, já com imposto.
-		</p>
-		<p class="legend">
-			<Info aria-hidden="true" />
-			<span>
-				<strong>Preço de referência</strong> é o valor das lojas online do Japão. Nesses produtos, o valor
-				exato é confirmado no orçamento, antes do pagamento.
-			</span>
-		</p>
+		<p class="lead">Skincare japonês e coreano das lojas do Japão, sempre sob encomenda.</p>
+
+		<!-- A legenda explica uma vez o que cada etiqueta quer dizer, em vez de repetir em cada produto. -->
+		<div class="legend">
+			<p>
+				<span class="sample" aria-hidden="true">¥</span>
+				<span>O preço é o <strong>da etiqueta da loja</strong>, já com imposto.</span>
+			</p>
+			<p>
+				<span class="sample reference" aria-hidden="true">¥</span>
+				<span>
+					<strong>Preço de referência</strong> é o valor das lojas online do Japão. Nesses produtos, o
+					valor exato é confirmado no orçamento, antes do pagamento.
+				</span>
+			</p>
+		</div>
 	</header>
 
 	<div class="toolbar">
@@ -114,31 +118,52 @@
 
 <style>
 	.legend {
-		display: flex;
-		gap: 10px;
+		display: grid;
+		gap: 8px;
 		max-width: 62ch;
-		margin-top: 16px;
+		margin-top: 18px;
 		font-size: 0.875rem;
 		color: var(--ink-soft);
 	}
 
-	.legend :global(svg) {
-		flex: none;
-		width: 18px;
-		height: 18px;
-		margin-top: 1px;
-		color: var(--beni);
+	.legend p {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
 	}
 
 	.legend strong {
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--ink);
 	}
 
+	.sample {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 26px;
+		height: 22px;
+		border: 1.5px solid var(--ink);
+		background: var(--white);
+		font-family: var(--font-display);
+		font-size: 0.8125rem;
+		line-height: 1;
+		color: var(--ink);
+	}
+
+	.sample.reference {
+		border-style: dashed;
+	}
+
+	/* No celular a linha de baixo da barra vai de uma borda à outra da tela, como a lista de
+	   categorias que rola de lado. */
 	.toolbar {
 		display: grid;
 		gap: 12px;
-		margin-top: 24px;
+		margin: 24px calc(var(--gutter) * -1) 0;
+		padding: 0 var(--gutter);
+		border-bottom: 1px solid var(--line);
 	}
 
 	.search {
@@ -180,6 +205,13 @@
 		color: var(--ink-soft);
 	}
 
+	@media (min-width: 640px) {
+		.toolbar {
+			margin: 24px 0 0;
+			padding: 0;
+		}
+	}
+
 	/* Nas telas largas a busca e as categorias ficam numa barra que acompanha a rolagem. */
 	@media (min-width: 960px) {
 		.toolbar {
@@ -188,10 +220,9 @@
 			z-index: 5;
 			grid-template-columns: 300px minmax(0, 1fr);
 			align-items: center;
-			gap: 20px;
+			gap: 24px;
 			margin-top: 32px;
-			padding: 12px 0;
-			border-bottom: 1px solid var(--line);
+			padding: 10px 0;
 			background: var(--paper);
 		}
 

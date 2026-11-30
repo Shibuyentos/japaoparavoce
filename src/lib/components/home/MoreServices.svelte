@@ -14,7 +14,7 @@
 
 <section class="more" aria-label="Outros serviços">
 	<div class="wrap layout">
-		<div class="panel">
+		<div class="service">
 			<h2>Seu endereço no Japão</h2>
 			<p>
 				Achou uma loja japonesa que não entrega fora do país? Mande entregar no meu endereço: eu
@@ -23,7 +23,7 @@
 			<a class="btn btn-quiet" href={resolve('/endereco-no-japao')}>Como funciona o reenvio</a>
 		</div>
 
-		<div class="panel">
+		<div class="service">
 			<h2>Além do skincare</h2>
 			<p>
 				Doces, colecionáveis de anime, games e papelaria também vêm sob encomenda. Me mande o link
@@ -51,17 +51,17 @@
 
 	.layout {
 		display: grid;
-		gap: 16px;
+		gap: 40px;
 	}
 
-	.panel {
+	/* Cada serviço abre num fio de tinta, como as promessas do topo da página. */
+	.service {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 14px;
-		padding: 24px 20px;
-		border-radius: var(--radius-l);
-		background: var(--blush);
+		padding-top: 20px;
+		border-top: 2px solid var(--ink);
 	}
 
 	h2 {
@@ -87,7 +87,6 @@
 		width: 100%;
 		aspect-ratio: 1 / 1;
 		object-fit: cover;
-		border-radius: var(--radius-s);
 	}
 
 	li span {
@@ -99,17 +98,13 @@
 	}
 
 	.btn {
-		margin-top: auto;
+		margin-top: 6px;
 	}
 
 	@media (min-width: 900px) {
 		.layout {
 			grid-template-columns: 1fr 1fr;
-			gap: 24px;
-		}
-
-		.panel {
-			padding: 36px;
+			gap: 56px;
 		}
 	}
 </style>

@@ -116,9 +116,10 @@
 	/* No celular os filtros rolam de lado, saindo pela borda da tela. */
 	.filters {
 		display: flex;
-		gap: 8px;
+		gap: 22px;
 		margin: 14px calc(var(--gutter) * -1) 0;
-		padding: 2px var(--gutter);
+		padding: 0 var(--gutter);
+		border-bottom: 1px solid var(--line);
 		overflow-x: auto;
 		scrollbar-width: none;
 	}
@@ -130,38 +131,36 @@
 	.filters a {
 		flex: none;
 		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		min-height: 40px;
-		padding: 0 14px;
-		border: 1px solid var(--line-strong);
-		border-radius: 999px;
-		background: var(--surface);
+		align-items: baseline;
+		gap: 5px;
+		min-height: 44px;
+		padding: 10px 0 8px;
+		border-bottom: 3px solid transparent;
 		font-size: 0.9375rem;
 		font-weight: 500;
 		white-space: nowrap;
-		color: var(--ink);
+		color: var(--ink-soft);
 		text-decoration: none;
 	}
 
 	.filters a:hover {
-		border-color: var(--ink-soft);
+		color: var(--ink);
+	}
+
+	/* A faixa rola de lado e cortaria o contorno de foco por fora da aba. */
+	.filters a:focus-visible {
+		outline-offset: -2px;
 	}
 
 	.filters a[aria-current='page'] {
-		border-color: var(--ink);
-		background: var(--ink);
-		color: var(--surface);
+		border-bottom-color: var(--beni);
+		font-weight: 700;
+		color: var(--ink);
 	}
 
 	.count {
 		font-size: 0.8125rem;
 		font-variant-numeric: tabular-nums;
-		color: var(--ink-soft);
-	}
-
-	.filters a[aria-current='page'] .count {
-		color: var(--blush-strong);
 	}
 
 	.result {
@@ -181,7 +180,6 @@
 
 	@media (min-width: 760px) {
 		.filters {
-			flex-wrap: wrap;
 			margin: 16px 0 0;
 			padding: 0;
 		}

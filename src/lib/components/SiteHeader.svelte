@@ -77,7 +77,7 @@
 				aria-current={isCurrent(resolve('/conta')) ? 'page' : undefined}
 			>
 				<UserRound aria-hidden="true" />
-				{user ? `Olá, ${firstName}` : 'Entrar'}
+				<span>{user ? `Olá, ${firstName}` : 'Entrar'}</span>
 			</a>
 			<a
 				class="cart"
@@ -86,7 +86,7 @@
 				aria-current={page.url.pathname === resolve('/carrinho') ? 'page' : undefined}
 			>
 				<ShoppingBag aria-hidden="true" />
-				<span class="wide-only">Carrinho</span>
+				<span class="cart-word">Carrinho</span>
 				{#if cartItemCount > 0}
 					<!-- A chave refaz o elemento a cada mudança, o que repete a animação do contador. -->
 					{#key cartItemCount}
@@ -117,7 +117,11 @@
 
 	<ul class="menu-main">
 		{#each links as link (link.href)}
-			<li><a href={link.href}>{link.label}</a></li>
+			<li>
+				<a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+					{link.label}
+				</a>
+			</li>
 		{/each}
 	</ul>
 
@@ -153,8 +157,8 @@
 		top: 0;
 		z-index: 10;
 		border-bottom: 1px solid var(--line);
-		background: rgb(252 246 247 / 0.94);
-		backdrop-filter: blur(10px);
+		background: rgb(255 247 249 / 0.94);
+		backdrop-filter: blur(6px);
 	}
 
 	.bar {
@@ -170,21 +174,17 @@
 		gap: 10px;
 		min-height: 44px;
 		margin-right: auto;
-		font-size: 1rem;
-		font-stretch: var(--wide);
-		font-weight: 650;
-		letter-spacing: -0.01em;
+		font-family: var(--font-display);
+		font-size: 1.0625rem;
+		font-weight: 700;
 		white-space: nowrap;
 		color: var(--ink);
 		text-decoration: none;
 	}
 
-	/* O mesmo ícone do perfil do Instagram, recortado em círculo como lá. */
 	.brand img {
 		width: 36px;
 		height: 36px;
-		border-radius: 50%;
-		box-shadow: 0 0 0 1px var(--line);
 	}
 
 	.main-nav {
@@ -194,29 +194,55 @@
 	.actions {
 		display: flex;
 		align-items: center;
-		gap: 4px;
+		gap: 8px;
 	}
 
-	.icon-link,
+	/* Links de texto: o sublinhado beni marca a página atual; o rosa claro, a passagem do mouse. */
+	.main-nav a,
 	.account {
 		display: inline-flex;
 		align-items: center;
-		gap: 7px;
-		min-width: 44px;
+		gap: 6px;
 		min-height: 44px;
-		justify-content: center;
-		padding: 0 8px;
-		border-radius: 10px;
+		padding: 0 10px;
 		font-size: 0.9375rem;
 		font-weight: 500;
+		white-space: nowrap;
 		color: var(--ink);
-		text-decoration: none;
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 6px;
+		transition: text-decoration-color 0.15s ease;
 	}
 
-	.icon-link:hover,
+	.main-nav a:hover,
 	.account:hover {
-		background: var(--blush);
 		color: var(--ink);
+		text-decoration-color: var(--sakura);
+	}
+
+	.main-nav a[aria-current='page'],
+	.account[aria-current='page'] {
+		text-decoration-color: var(--beni);
+	}
+
+	.account {
+		justify-content: center;
+		min-width: 44px;
+	}
+
+	.icon-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		color: var(--ink);
+	}
+
+	.icon-link:hover {
+		color: var(--beni);
 	}
 
 	.icon-link :global(svg),
@@ -225,47 +251,47 @@
 		height: 20px;
 	}
 
-	.account[aria-current='page'] {
-		background: var(--blush);
-	}
-
 	.cart {
 		display: inline-flex;
 		align-items: center;
-		gap: 8px;
+		justify-content: center;
+		gap: 7px;
 		min-width: 44px;
 		min-height: 44px;
-		justify-content: center;
-		padding: 0 12px;
-		border-radius: 10px;
-		background: var(--ink);
+		padding: 0 10px;
+		border: 1.5px solid var(--ink);
+		border-radius: var(--radius);
 		font-size: 0.9375rem;
-		font-weight: 600;
-		color: var(--surface);
+		font-weight: 700;
+		color: var(--ink);
 		text-decoration: none;
 	}
 
-	.cart:hover {
-		background: var(--beni-deep);
-		color: var(--surface);
+	.cart:hover,
+	.cart[aria-current='page'] {
+		background: var(--blush);
+		color: var(--ink);
 	}
 
 	.cart :global(svg) {
-		width: 20px;
-		height: 20px;
+		width: 19px;
+		height: 19px;
+	}
+
+	.cart-word {
+		display: none;
 	}
 
 	.count {
 		min-width: 22px;
 		padding: 0 6px;
 		border-radius: 11px;
-		background: var(--surface);
+		background: var(--beni);
 		font-size: 0.8125rem;
-		font-weight: 700;
 		font-variant-numeric: tabular-nums;
 		line-height: 22px;
 		text-align: center;
-		color: var(--ink);
+		color: var(--white);
 		animation: bump 0.3s ease-out;
 	}
 
@@ -282,8 +308,8 @@
 		width: 44px;
 		height: 44px;
 		padding: 0;
-		border: none;
-		border-radius: 10px;
+		border: 1.5px solid var(--ink);
+		border-radius: var(--radius);
 		background: none;
 		color: var(--ink);
 		cursor: pointer;
@@ -294,15 +320,15 @@
 	}
 
 	.menu-button :global(svg) {
-		width: 24px;
-		height: 24px;
+		width: 22px;
+		height: 22px;
 	}
 
 	.wide-only {
 		display: none;
 	}
 
-	/* Menu do celular: abre por cima da página, encostado na direita. */
+	/* Menu do celular: uma folha que abre por cima da página, encostada na direita. */
 	.menu {
 		inset: 0 0 0 auto;
 		width: min(100%, 380px);
@@ -311,13 +337,13 @@
 		margin: 0;
 		padding: 0 var(--gutter) 32px;
 		border: none;
-		background: var(--surface);
+		background: var(--paper);
 		color: var(--ink);
 		overflow-y: auto;
 	}
 
 	.menu::backdrop {
-		background: rgb(42 26 33 / 0.4);
+		background: rgb(42 24 32 / 0.4);
 	}
 
 	.menu-top {
@@ -328,8 +354,9 @@
 	}
 
 	.menu-title {
-		font-stretch: var(--wide);
-		font-weight: 650;
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		font-weight: 700;
 	}
 
 	.menu ul {
@@ -338,16 +365,30 @@
 		list-style: none;
 	}
 
+	.menu-main {
+		border-top: 1.5px solid var(--ink);
+	}
+
 	.menu-main a {
 		display: flex;
 		align-items: center;
 		min-height: 56px;
 		border-bottom: 1px solid var(--line);
 		font-size: 1.25rem;
-		font-stretch: var(--wide);
-		font-weight: 600;
+		font-weight: 500;
 		color: var(--ink);
-		text-decoration: none;
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 6px;
+	}
+
+	.menu-main a:hover {
+		text-decoration-color: var(--sakura);
+	}
+
+	.menu-main a[aria-current='page'] {
+		text-decoration-color: var(--beni);
 	}
 
 	.menu .menu-help {
@@ -367,9 +408,9 @@
 		gap: 8px;
 		justify-items: start;
 		margin-top: 24px;
-		padding: 18px;
-		border-radius: var(--radius);
-		background: var(--blush);
+		padding: 16px;
+		border: 1px solid var(--line);
+		background: var(--white);
 	}
 
 	.menu-account p {
@@ -385,6 +426,7 @@
 		display: flex;
 		align-items: center;
 		gap: 12px;
+		min-height: 44px;
 		margin-top: 20px;
 		font-size: 0.9375rem;
 		color: var(--ink);
@@ -400,12 +442,13 @@
 
 	.menu-instagram strong {
 		display: block;
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--beni);
 	}
 
 	@media (max-width: 379px) {
 		.brand {
+			gap: 8px;
 			font-size: 0.9375rem;
 		}
 
@@ -415,54 +458,70 @@
 		}
 	}
 
-	@media (min-width: 960px) {
-		.bar {
-			gap: 20px;
+	/* Abaixo de 360px o nome da loja não cabe ao lado do carrinho e do menu: fica só o ícone, e o
+	   nome continua no link para os leitores de tela. */
+	@media (max-width: 359px) {
+		.brand span {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
+		}
+	}
+
+	@media (min-width: 640px) {
+		.cart {
+			padding: 0 12px;
 		}
 
-		.brand {
-			margin-right: 0;
-			font-size: 1.0625rem;
+		.cart-word {
+			display: inline;
+		}
+	}
+
+	@media (min-width: 960px) {
+		.bar {
+			gap: 16px;
 		}
 
 		.main-nav {
 			display: flex;
-			gap: 2px;
-			margin-right: auto;
-		}
-
-		.main-nav a {
-			display: inline-flex;
-			align-items: center;
-			min-height: 44px;
-			padding: 0 12px;
-			border-radius: 10px;
-			font-size: 0.9375rem;
-			font-weight: 500;
-			color: var(--ink);
-			text-decoration: none;
-		}
-
-		.main-nav a:hover {
-			background: var(--blush);
-		}
-
-		.main-nav a[aria-current='page'] {
-			background: var(--blush);
-			font-weight: 600;
 		}
 
 		.wide-only {
 			display: inline-flex;
 		}
 
+		.actions {
+			gap: 4px;
+		}
+
 		.cart {
 			margin-left: 6px;
-			padding: 0 16px;
 		}
 
 		.menu-button {
 			display: none;
+		}
+	}
+
+	/* Até 1199px a saudação da conta não cabe ao lado dos links: fica só o ícone, que fica beni na
+	   página da conta, e o texto continua como nome do link para os leitores de tela. */
+	@media (max-width: 1199px) {
+		.account span {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
+		}
+
+		.account:hover,
+		.account[aria-current='page'] {
+			color: var(--beni);
 		}
 	}
 </style>

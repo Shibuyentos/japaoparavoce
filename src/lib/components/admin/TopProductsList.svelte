@@ -36,13 +36,20 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: grid;
-		gap: 12px;
+	}
+
+	li {
+		padding: 10px 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	li:first-child {
+		padding-top: 2px;
 	}
 
 	.name {
 		display: block;
-		font-size: 14.5px;
+		font-size: 0.9375rem;
 		font-weight: 500;
 		line-height: 1.35;
 	}
@@ -51,7 +58,7 @@
 		display: flex;
 		align-items: center;
 		gap: 8px;
-		margin-top: 4px;
+		margin-top: 6px;
 	}
 
 	/* A barra maior deixa espaço para o número, que fica sempre na ponta dela. */
@@ -64,7 +71,8 @@
 	}
 
 	.quantity {
-		font-size: 14px;
+		font-size: 0.875rem;
 		font-weight: 700;
+		font-variant-numeric: tabular-nums;
 	}
 </style>

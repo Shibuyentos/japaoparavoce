@@ -81,19 +81,18 @@
 
 	text {
 		fill: currentColor;
-		font-family: var(--font);
+		font-family: var(--font-body);
 		text-anchor: middle;
 	}
 
 	.band {
 		font-size: 6.6px;
-		font-weight: 650;
+		font-weight: 700;
 		letter-spacing: 1.1px;
 	}
 
 	.date {
 		font-size: 12px;
-		font-stretch: var(--narrow);
-		font-weight: 750;
+		font-weight: 700;
 	}
 </style>

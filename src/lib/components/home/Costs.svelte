@@ -85,23 +85,23 @@
 		gap: 36px;
 	}
 
+	/* Sobre o rosa da faixa o fio comum some: as pautas da lista vão em sakura. */
 	ul {
-		display: grid;
-		gap: 12px;
 		max-width: 52ch;
 		margin: 22px 0 10px;
 		padding: 0;
+		border-top: 1px solid var(--sakura);
 		list-style: none;
 	}
 
 	li {
-		padding-left: 18px;
-		border-left: 2px solid var(--sakura);
+		padding: 12px 0;
+		border-bottom: 1px solid var(--sakura);
 		color: var(--ink-soft);
 	}
 
 	li strong {
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--ink);
 	}
 
@@ -124,11 +124,15 @@
 		color: var(--ink-soft);
 	}
 
+	/* A frase final fica no lugar do total da nota: em serifada, abaixo do fio de tinta. */
 	.foot {
 		margin-top: 12px;
 		padding-top: 12px;
 		border-top: 2px solid var(--ink);
-		font-weight: 650;
+		font-family: var(--font-display);
+		font-size: 1.0625rem;
+		font-weight: 700;
+		line-height: 1.35;
 	}
 
 	@media (min-width: 900px) {

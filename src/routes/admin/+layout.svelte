@@ -61,21 +61,21 @@
 </div>
 
 <style>
-	/* O painel é ferramenta de trabalho: fundo neutro, blocos brancos e menos espaço que a loja. */
+	/* O painel é ferramenta de trabalho: o mesmo papel da loja, blocos brancos só onde há tarefa e
+	   menos espaço que a loja. */
 	.admin {
 		display: flex;
 		flex-direction: column;
 		min-height: 100vh;
 		min-height: 100dvh;
-		background: #f6f2f3;
 	}
 
 	header {
 		position: sticky;
 		top: 0;
 		z-index: 10;
-		border-bottom: 1px solid var(--line);
-		background: var(--surface);
+		border-bottom: 1.5px solid var(--ink);
+		background: var(--white);
 	}
 
 	.bar {
@@ -92,19 +92,13 @@
 		grid-area: brand;
 		display: flex;
 		align-items: center;
-		gap: 10px;
-		min-height: 52px;
-		font-stretch: var(--wide);
-		font-weight: 650;
+		gap: 8px;
+		min-height: var(--header-height);
+		font-family: var(--font-display);
+		font-size: 1.125rem;
+		font-weight: 700;
 		color: var(--ink);
 		text-decoration: none;
-	}
-
-	.brand img {
-		width: 32px;
-		height: 32px;
-		border-radius: 50%;
-		box-shadow: 0 0 0 1px var(--line);
 	}
 
 	nav {
@@ -112,30 +106,29 @@
 		display: flex;
 		gap: 4px;
 		margin: 0 calc(var(--gutter) * -1);
-		padding: 0 var(--gutter);
+		padding: 0 calc(var(--gutter) - 10px);
 		border-top: 1px solid var(--line);
 	}
 
 	nav a {
-		flex: 1;
 		display: inline-flex;
 		align-items: center;
-		justify-content: center;
-		min-height: 46px;
-		border-bottom: 2.5px solid transparent;
+		min-height: 44px;
+		padding: 0 10px;
+		border-bottom: 3px solid transparent;
 		font-size: 0.9375rem;
 		font-weight: 500;
-		color: var(--ink-soft);
+		color: var(--ink);
 		text-decoration: none;
 	}
 
 	nav a:hover {
-		color: var(--ink);
+		color: var(--beni);
 	}
 
 	nav a[aria-current='page'] {
 		border-bottom-color: var(--beni);
-		font-weight: 650;
+		font-weight: 700;
 		color: var(--ink);
 	}
 
@@ -144,17 +137,22 @@
 		display: flex;
 		align-items: center;
 		justify-content: flex-end;
-		gap: 4px;
+		gap: 8px;
 	}
 
 	.store-link {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-		padding: 0 10px;
+		padding: 0 6px;
 		font-size: 0.9375rem;
 		font-weight: 500;
 		color: var(--ink);
+		text-decoration: none;
+	}
+
+	.store-link:hover {
+		color: var(--beni);
 	}
 
 	button {
@@ -163,9 +161,9 @@
 		justify-content: center;
 		width: 44px;
 		height: 44px;
-		border: none;
-		border-radius: 10px;
-		background: none;
+		border: 1.5px solid var(--ink);
+		border-radius: var(--radius);
+		background: var(--white);
 		color: var(--ink);
 		cursor: pointer;
 	}
@@ -196,11 +194,7 @@
 		.bar {
 			grid-template-columns: auto 1fr auto;
 			grid-template-areas: 'brand nav end';
-			column-gap: 28px;
-		}
-
-		.brand {
-			min-height: 60px;
+			column-gap: 24px;
 		}
 
 		nav {
@@ -208,11 +202,6 @@
 			margin: 0;
 			padding: 0;
 			border-top: none;
-		}
-
-		nav a {
-			flex: none;
-			padding: 0 12px;
 		}
 
 		main {

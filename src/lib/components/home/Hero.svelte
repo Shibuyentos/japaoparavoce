@@ -1,30 +1,22 @@
 <script lang="ts">
-	import Plane from '@lucide/svelte/icons/plane';
-	import ReceiptText from '@lucide/svelte/icons/receipt-text';
-	import ShieldCheck from '@lucide/svelte/icons/shield-check';
-	import Tag from '@lucide/svelte/icons/tag';
 	import { resolve } from '$app/paths';
 
 	let { productCount }: { productCount: number } = $props();
 
 	const promises = [
 		{
-			icon: ShieldCheck,
 			title: 'Só produto novo e original',
 			text: 'Comprado em loja do Japão. Nada usado, nada de réplica.'
 		},
 		{
-			icon: Tag,
 			title: 'Preço da etiqueta da loja',
 			text: 'O valor do caixa no Japão, já com imposto.'
 		},
 		{
-			icon: ReceiptText,
 			title: 'Você aprova o total antes de pagar',
 			text: 'Produto, fretes e taxa somados. Eu só compro depois do pagamento.'
 		},
 		{
-			icon: Plane,
 			title: 'Envio com rastreio',
 			text: 'Pelo EMS, o correio expresso do Japão, com código pra acompanhar.'
 		}
@@ -32,27 +24,40 @@
 </script>
 
 <section class="hero">
-	<div class="wrap layout">
-		<div class="intro">
-			<h1>Eu compro no Japão e envio pra você.</h1>
-			<p class="lead">
-				Skincare japonês e coreano pelo preço da etiqueta da loja. Você vê o total com frete antes
-				de pagar, e eu só vou às compras depois de tudo combinado.
-			</p>
-			<div class="actions">
-				<a class="btn btn-primary" href={resolve('/vitrine')}>Ver os {productCount} produtos</a>
-				<a class="btn btn-quiet" href={resolve('/como-funciona')}>Como funciona</a>
+	<div class="wrap">
+		<div class="top">
+			<div class="intro">
+				<h1>Eu compro no Japão e envio pra você.</h1>
+				<p class="lead">
+					Skincare japonês e coreano pelo preço da etiqueta da loja. Você vê o total com frete antes
+					de pagar, e eu só vou às compras depois de tudo combinado.
+				</p>
+				<div class="actions">
+					<a class="btn btn-primary" href={resolve('/vitrine')}>Ver os {productCount} produtos</a>
+					<a class="btn btn-quiet" href={resolve('/como-funciona')}>Como funciona</a>
+				</div>
 			</div>
+
+			<!-- A foto fica "em pé" na primeira prateleira da página, como os produtos da vitrine. -->
+			<figure>
+				<img
+					src="/images/site/corredor-840.webp"
+					srcset="/images/site/corredor-480.webp 480w, /images/site/corredor-840.webp 840w"
+					sizes="(min-width: 960px) 420px, 100vw"
+					width="840"
+					height="1493"
+					alt="Corredor de skincare de uma loja Don Quijote, com prateleiras cheias de produtos e etiquetas de preço"
+					fetchpriority="high"
+				/>
+				<figcaption>Corredor de skincare de uma Don Quijote, no Japão.</figcaption>
+			</figure>
 		</div>
 
 		<ul class="promises">
 			{#each promises as promise (promise.title)}
 				<li>
-					<promise.icon aria-hidden="true" />
-					<div>
-						<strong>{promise.title}</strong>
-						<span>{promise.text}</span>
-					</div>
+					<strong>{promise.title}</strong>
+					{promise.text}
 				</li>
 			{/each}
 		</ul>
@@ -61,103 +66,152 @@
 
 <style>
 	.hero {
-		padding: 32px 0 8px;
-	}
-
-	.layout {
-		display: grid;
-		gap: 32px;
+		padding-top: 28px;
 	}
 
 	h1 {
-		max-width: 13ch;
-		font-size: clamp(2.125rem, 9.4vw, 4.125rem);
-		font-weight: 660;
-		line-height: 1.03;
-		letter-spacing: -0.025em;
+		max-width: 12ch;
+		font-size: clamp(2.5rem, 11.5vw, 4.75rem);
+		line-height: 1.02;
+		letter-spacing: -0.02em;
 	}
 
 	.lead {
-		max-width: 44ch;
-		margin-top: 18px;
-		font-size: 1.0625rem;
+		max-width: 46ch;
+		margin-top: 16px;
 	}
 
 	.actions {
-		display: grid;
+		display: flex;
+		flex-wrap: wrap;
 		gap: 10px;
-		margin-top: 26px;
+		margin-top: 22px;
 	}
 
+	.actions .btn {
+		flex: 1 1 auto;
+		padding-inline: 16px;
+		white-space: nowrap;
+	}
+
+	figure {
+		position: relative;
+		margin: 28px calc(var(--gutter) * -1) 0;
+	}
+
+	figure img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 5 / 4;
+		object-fit: cover;
+		object-position: center 62%;
+	}
+
+	/* A legenda é uma plaquinha branca sobre a foto, como as etiquetas presas na prateleira. */
+	figcaption {
+		position: absolute;
+		left: var(--gutter);
+		bottom: 12px;
+		max-width: calc(100% - var(--gutter) * 2);
+		padding: 4px 8px;
+		background: var(--white);
+		font-size: 0.75rem;
+		line-height: 1.4;
+		color: var(--ink);
+	}
+
+	/* O fio de tinta das promessas é a prateleira em que a foto se apoia. */
 	.promises {
-		margin: 0;
-		padding: 6px 18px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-l);
-		background: var(--surface);
+		display: grid;
+		margin: 0 calc(var(--gutter) * -1);
+		padding: 0 var(--gutter);
+		border-top: 2px solid var(--ink);
 		list-style: none;
 	}
 
 	.promises li {
-		display: grid;
-		grid-template-columns: 26px 1fr;
-		gap: 14px;
 		padding: 14px 0;
-	}
-
-	.promises li + li {
-		border-top: 1px solid var(--line);
-	}
-
-	.promises :global(svg) {
-		width: 24px;
-		height: 24px;
-		margin-top: 1px;
-		color: var(--beni);
-		stroke-width: 1.8;
+		border-bottom: 1px solid var(--line);
+		font-size: 0.9375rem;
+		color: var(--ink-soft);
+		text-wrap: pretty;
 	}
 
 	.promises strong {
 		display: block;
-		font-weight: 650;
-		line-height: 1.3;
-	}
-
-	.promises span {
-		display: block;
-		margin-top: 2px;
-		font-size: 0.9375rem;
-		line-height: 1.45;
-		color: var(--ink-soft);
+		font-size: 1rem;
+		line-height: 1.35;
+		color: var(--ink);
 	}
 
 	@media (min-width: 560px) {
-		.actions {
-			display: flex;
+		.actions .btn {
+			flex: none;
+		}
+	}
+
+	@media (min-width: 640px) {
+		figure {
+			margin: 32px 0 0;
+		}
+
+		figure img {
+			aspect-ratio: 16 / 10;
+		}
+
+		figcaption {
+			left: 12px;
+			max-width: calc(100% - 24px);
+		}
+
+		.promises {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: 32px;
+			margin: 0;
+			padding: 0;
 		}
 	}
 
 	@media (min-width: 960px) {
 		.hero {
-			padding: 72px 0 16px;
+			padding-top: 56px;
 		}
 
-		.layout {
-			grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-			gap: 64px;
-			align-items: center;
+		.top {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+			gap: 56px;
+			align-items: end;
+		}
+
+		.intro {
+			padding-bottom: 56px;
+		}
+
+		h1 {
+			font-size: clamp(3.5rem, 6.4vw, 5.75rem);
 		}
 
 		.lead {
 			font-size: 1.1875rem;
 		}
 
+		figure {
+			margin: 0;
+		}
+
+		figure img {
+			aspect-ratio: 4 / 5;
+		}
+
 		.promises {
-			padding: 10px 28px;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 32px;
 		}
 
 		.promises li {
-			padding: 18px 0;
+			padding: 18px 0 0;
+			border-bottom: none;
 		}
 	}
 </style>

@@ -88,9 +88,12 @@
 	}
 
 	/* A vitrine da página inicial mostra só fileiras completas: com duas e três colunas, seis
-	   produtos; com quatro, oito. */
-	.grid :global(li:nth-child(n + 7)) {
-		display: none;
+	   produtos; com quatro, oito. Nas telas largas o item volta com o display do próprio
+	   ProductGrid. */
+	@media (max-width: 959px) {
+		.grid :global(li:nth-child(n + 7)) {
+			display: none;
+		}
 	}
 
 	.kits {
@@ -102,7 +105,7 @@
 		display: grid;
 		grid-auto-flow: column;
 		grid-auto-columns: min(86%, 360px);
-		gap: 12px;
+		gap: 24px;
 		margin: 24px calc(var(--gutter) * -1) 0;
 		padding: 0 var(--gutter) 8px;
 		overflow-x: auto;
@@ -120,14 +123,10 @@
 			margin-top: 80px;
 		}
 
-		.grid :global(li:nth-child(n + 7)) {
-			display: flex;
-		}
-
 		.kit-list {
 			grid-auto-flow: row;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 24px;
+			gap: 48px;
 			margin: 40px 0 0;
 			padding: 0;
 			overflow: visible;

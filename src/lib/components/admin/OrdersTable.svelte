@@ -80,8 +80,8 @@
 	}
 
 	tbody {
-		display: grid;
-		gap: 10px;
+		display: block;
+		border-top: 2px solid var(--ink);
 	}
 
 	/* Celular: nome e total na primeira linha, status logo abaixo, detalhes em texto menor. */
@@ -96,14 +96,12 @@
 			'region   region';
 		gap: 6px 12px;
 		align-items: center;
-		padding: 14px 16px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--surface);
+		padding: 14px 6px;
+		border-bottom: 1px solid var(--line);
 	}
 
-	tr:hover {
-		border-color: var(--ink-soft);
+	tbody tr:hover {
+		background: var(--blush);
 	}
 
 	td {
@@ -117,9 +115,14 @@
 	}
 
 	.customer a {
-		font-weight: 650;
+		font-weight: 700;
 		color: var(--ink);
 		text-decoration: none;
+	}
+
+	tbody tr:hover .customer a {
+		text-decoration: underline;
+		text-decoration-color: var(--beni);
 	}
 
 	/* O link do nome cobre a linha inteira: tocar em qualquer ponto abre o pedido. */
@@ -134,7 +137,7 @@
 	}
 
 	tr:has(.customer a:focus-visible) {
-		outline: 2.5px solid var(--beni);
+		outline: 2px solid var(--ink);
 		outline-offset: 2px;
 	}
 
@@ -155,7 +158,7 @@
 
 	.waiting {
 		font-size: 0.8125rem;
-		font-weight: 600;
+		font-weight: 500;
 		color: var(--ink-soft);
 	}
 
@@ -199,10 +202,6 @@
 	@container (min-width: 760px) {
 		table {
 			display: table;
-			overflow: hidden;
-			border: 1px solid var(--line);
-			border-radius: var(--radius);
-			background: var(--surface);
 		}
 
 		thead {
@@ -215,36 +214,40 @@
 
 		tbody {
 			display: table-row-group;
+			border-top: none;
 		}
 
 		tr {
 			display: table-row;
-			border: none;
-			border-radius: 0;
+			padding: 0;
+			border-bottom: none;
 		}
 
 		th,
 		td {
 			display: table-cell;
-			padding: 12px 14px;
+			padding: 12px;
 			border-bottom: 1px solid var(--line);
 			text-align: left;
 			vertical-align: middle;
 		}
 
-		tbody tr:last-child td {
-			border-bottom: none;
+		th:first-child,
+		td:first-child {
+			padding-left: 6px;
+		}
+
+		th:last-child,
+		td:last-child {
+			padding-right: 6px;
 		}
 
 		th {
-			background: var(--paper);
-			font-size: 0.8125rem;
-			font-weight: 600;
-			color: var(--ink-soft);
-		}
-
-		tbody tr:hover {
-			background: var(--paper);
+			padding-top: 0;
+			border-bottom: 2px solid var(--ink);
+			font-size: 0.875rem;
+			font-weight: 700;
+			color: var(--ink);
 		}
 
 		.status {

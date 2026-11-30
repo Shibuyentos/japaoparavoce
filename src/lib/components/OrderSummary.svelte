@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { countLabel, formatBrl, formatJpy, formatWeight } from '#lib/format.ts';
 	import type { OrderCharges, OrderLine, OrderTotals } from '#lib/types.ts';
+	import Hanko from './Hanko.svelte';
 	import Receipt from './Receipt.svelte';
 
 	type Props = {
@@ -9,9 +10,11 @@
 		// Com os itens, a nota lista cada produto antes das taxas. Sem eles, mostra só a soma.
 		lines?: OrderLine[];
 		regionName?: string;
+		// Com o pagamento confirmado, a nota ganha o carimbo de pago.
+		paid?: boolean;
 	};
 
-	let { charges, totals, lines, regionName }: Props = $props();
+	let { charges, totals, lines, regionName, paid = false }: Props = $props();
 
 	const shippingPending = $derived(charges.internationalShippingJpy === null);
 
@@ -23,6 +26,10 @@
 </script>
 
 <Receipt>
+	{#if paid}
+		<span class="stamp"><Hanko kanji="済" word="pago" /></span>
+	{/if}
+
 	{#if lines}
 		<ul>
 			{#each lines as line, index (index)}
@@ -92,10 +99,17 @@
 </Receipt>
 
 <style>
+	/* No canto de cima, ao lado do nome da loja, o carimbo não cobre nenhum valor. */
+	.stamp {
+		position: absolute;
+		top: 10px;
+		right: 12px;
+	}
+
 	ul {
 		margin: 0 0 10px;
 		padding: 0 0 10px;
-		border-bottom: 1.5px dashed var(--line-strong);
+		border-bottom: 1.5px dashed var(--line);
 		list-style: none;
 	}
 
@@ -109,7 +123,7 @@
 	}
 
 	.quantity {
-		font-weight: 650;
+		font-weight: 700;
 	}
 
 	.value {
@@ -133,27 +147,23 @@
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 12px;
-		margin-top: 10px;
+		margin-top: 8px;
 		padding-top: 12px;
 		border-top: 2px solid var(--ink);
-		font-size: 1.0625rem;
-		font-weight: 650;
-	}
-
-	.total .price {
-		font-size: 1.75rem;
-		line-height: 1;
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		font-weight: 700;
+		line-height: 1.3;
 	}
 
 	.brl {
-		margin-top: 4px;
+		margin-top: 2px;
 		text-align: right;
 		color: var(--ink-soft);
 	}
 
 	.brl strong {
 		font-size: 1.0625rem;
-		font-weight: 650;
 		color: var(--ink);
 	}
 

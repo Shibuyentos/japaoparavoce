@@ -23,7 +23,13 @@
 						{/each}
 					</span>
 				</div>
-				<span class="quantity price" aria-label="{item.quantity} unidades">×{item.quantity}</span>
+				<span class="quantity">
+					<span aria-hidden="true">×{item.quantity}</span>
+					<span class="visually-hidden">
+						{item.quantity}
+						{item.quantity === 1 ? 'unidade' : 'unidades'}
+					</span>
+				</span>
 			</li>
 		{/each}
 	</ul>
@@ -32,17 +38,16 @@
 <style>
 	.empty {
 		padding: 16px 18px;
-		border: 1px dashed var(--line-strong);
+		border: 1.5px dashed var(--line);
 		border-radius: var(--radius);
 		color: var(--ink-soft);
 	}
 
 	ul {
 		margin: 0;
-		padding: 0;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--surface);
+		padding: 2px 16px;
+		background: var(--white);
+		box-shadow: var(--shadow-paper);
 		list-style: none;
 	}
 
@@ -51,17 +56,17 @@
 		grid-template-columns: 56px minmax(0, 1fr) auto;
 		gap: 14px;
 		align-items: center;
-		padding: 12px 16px;
+		padding: 12px 0;
 	}
 
 	li + li {
-		border-top: 1px solid var(--line);
+		border-top: 1.5px dashed var(--line);
 	}
 
 	strong {
 		display: block;
 		font-size: 0.9375rem;
-		font-weight: 600;
+		font-weight: 500;
 		line-height: 1.35;
 	}
 
@@ -76,6 +81,9 @@
 	}
 
 	.quantity {
+		font-family: var(--font-display);
 		font-size: 1.5rem;
+		font-weight: 700;
+		white-space: nowrap;
 	}
 </style>

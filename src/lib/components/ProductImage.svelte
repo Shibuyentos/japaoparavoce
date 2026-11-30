@@ -1,6 +1,4 @@
 <script lang="ts">
-	import Camera from '@lucide/svelte/icons/camera';
-
 	type Props = {
 		image: string | null;
 		name: string;
@@ -15,8 +13,7 @@
 	let failed = $state(false);
 </script>
 
-<!-- As fotos vêm de fontes diferentes: umas com fundo branco, outras com fundo colorido. O quadro
-     branco com a mesma margem para todas é o que deixa a grade com um ritmo só. -->
+<!-- O produto fica "em pé": a foto encosta na base do quadro, onde passa a linha da prateleira. -->
 <div class="frame">
 	{#if image && !failed}
 		<img
@@ -33,48 +30,47 @@
 			aria-label={decorative ? undefined : `${name}: foto em breve`}
 			aria-hidden={decorative ? 'true' : undefined}
 		>
-			<Camera aria-hidden="true" />
 			<span>Foto em breve</span>
 		</div>
 	{/if}
 </div>
 
 <style>
+	/* A maioria das fotos tem fundo branco: multiplicar a cor da foto pela do papel faz esse branco
+	   sumir, sem recortar nenhuma imagem. O fundo fica no próprio quadro porque a mistura só
+	   enxerga o que está no mesmo contexto de empilhamento. */
 	.frame {
 		display: flex;
-		align-items: center;
+		align-items: flex-end;
 		justify-content: center;
 		width: 100%;
 		aspect-ratio: 1 / 1;
-		padding: 9%;
-		background: var(--surface);
+		background: var(--paper);
 	}
 
 	img {
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		border-radius: 6px;
+		object-position: center bottom;
+		mix-blend-mode: multiply;
 	}
 
+	/* Sem foto, fica na prateleira uma caixa tracejada no lugar do produto. */
 	.placeholder {
 		display: flex;
-		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		gap: 8px;
-		width: 100%;
-		height: 100%;
-		border-radius: var(--radius-s);
-		background: var(--paper);
-		font-size: 0.8125rem;
+		width: 56%;
+		height: 72%;
+		padding: 6px;
+		border: 1.5px dashed var(--sakura);
+		border-bottom: none;
+		background: var(--white);
+		font-size: 0.75rem;
 		font-weight: 500;
+		line-height: 1.3;
+		text-align: center;
 		color: var(--ink-soft);
-	}
-
-	.placeholder :global(svg) {
-		width: 26px;
-		height: 26px;
-		color: var(--sakura);
 	}
 </style>

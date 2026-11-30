@@ -59,10 +59,9 @@
 	}
 
 	ul {
-		display: grid;
-		gap: 10px;
 		margin: 24px 0 0;
 		padding: 0;
+		border-top: 1px solid var(--line);
 		list-style: none;
 	}
 
@@ -70,16 +69,10 @@
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
-		gap: 10px 16px;
+		gap: 8px 16px;
 		align-items: center;
-		padding: 16px 18px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--surface);
-	}
-
-	li:hover {
-		border-color: var(--sakura);
+		padding: 14px 0;
+		border-bottom: 1px solid var(--line);
 	}
 
 	.main {
@@ -89,9 +82,15 @@
 	}
 
 	.main a {
-		font-weight: 650;
+		font-weight: 700;
 		color: var(--ink);
 		text-decoration: none;
+	}
+
+	li:hover .main a {
+		text-decoration: underline;
+		text-decoration-color: var(--sakura);
+		text-decoration-thickness: 1.5px;
 	}
 
 	/* O link cobre a linha inteira: tocar em qualquer ponto abre o pedido. */
@@ -106,7 +105,7 @@
 	}
 
 	li:has(.main a:focus-visible) {
-		outline: 2.5px solid var(--beni);
+		outline: 2px solid var(--ink);
 		outline-offset: 2px;
 	}
 
@@ -127,6 +126,7 @@
 	}
 
 	.total .price {
+		font-family: var(--font-display);
 		font-size: 1.125rem;
 	}
 

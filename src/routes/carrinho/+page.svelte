@@ -239,7 +239,7 @@
 	}
 
 	h2 {
-		font-size: 1.25rem;
+		font-size: 1.375rem;
 	}
 
 	.empty {
@@ -322,14 +322,14 @@
 	.quantity {
 		display: inline-flex;
 		align-items: center;
-		border: 1.5px solid var(--line-strong);
-		border-radius: 10px;
-		background: var(--surface);
+		border: 1.5px solid var(--ink);
+		border-radius: var(--radius);
+		background: var(--white);
 	}
 
 	.quantity > span {
 		min-width: 28px;
-		font-weight: 650;
+		font-weight: 700;
 		font-variant-numeric: tabular-nums;
 		text-align: center;
 	}
@@ -341,7 +341,7 @@
 		width: 44px;
 		height: 42px;
 		border: none;
-		border-radius: 8px;
+		border-radius: 4px;
 		background: none;
 		color: var(--ink);
 		cursor: pointer;
@@ -389,6 +389,7 @@
 	.side {
 		display: grid;
 		gap: 36px;
+		max-width: 560px;
 	}
 
 	.region {
@@ -404,15 +405,15 @@
 	}
 
 	.note strong {
-		font-weight: 600;
 		color: var(--ink);
 	}
 
+	/* Enviar é o próximo passo da cliente: o bloco branco com a borda beni, como no pedido. */
 	.send {
-		padding: 22px 18px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-l);
-		background: var(--surface);
+		padding: 20px 18px 22px;
+		border-left: 4px solid var(--beni);
+		background: var(--white);
+		box-shadow: var(--shadow-paper);
 	}
 
 	.next {
@@ -428,21 +429,16 @@
 
 	.next li {
 		display: grid;
-		grid-template-columns: 24px 1fr;
+		grid-template-columns: 18px 1fr;
 		gap: 10px;
+		align-items: baseline;
 	}
 
 	.number {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 24px;
-		height: 24px;
-		border-radius: 50%;
-		background: var(--blush);
-		font-size: 0.8125rem;
-		font-stretch: var(--narrow);
+		font-family: var(--font-display);
+		font-size: 1.125rem;
 		font-weight: 700;
+		line-height: 1;
 		color: var(--beni);
 	}
 
@@ -484,7 +480,7 @@
 		}
 
 		.send {
-			padding: 28px;
+			padding: 24px 28px 28px;
 		}
 	}
 </style>

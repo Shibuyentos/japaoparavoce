@@ -30,8 +30,8 @@
 		margin: 32px auto 0;
 		padding: 28px 20px;
 		border: 1px solid var(--line);
-		border-radius: var(--radius-l);
-		background: var(--surface);
+		border-radius: var(--radius);
+		background: var(--white);
 	}
 
 	img {

@@ -133,14 +133,12 @@
 	ul {
 		margin: 0;
 		padding: 0;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--surface);
+		border-top: 1px solid var(--line);
 		list-style: none;
 	}
 
-	li + li {
-		border-top: 1px solid var(--line);
+	li {
+		border-bottom: 1px solid var(--line);
 	}
 
 	li a {
@@ -148,18 +146,20 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 16px;
-		padding: 14px 18px;
+		padding: 14px 0;
 		color: var(--ink);
 		text-decoration: none;
 	}
 
 	li a:hover strong {
 		text-decoration: underline;
+		text-decoration-color: var(--sakura);
+		text-decoration-thickness: 1.5px;
 	}
 
 	strong {
 		display: block;
-		font-weight: 650;
+		font-weight: 700;
 	}
 
 	.shop-note {

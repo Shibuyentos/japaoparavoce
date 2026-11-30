@@ -74,7 +74,7 @@
 
 	nav a[aria-current='page'] {
 		border-bottom-color: var(--beni);
-		font-weight: 650;
+		font-weight: 700;
 		color: var(--ink);
 	}
 

@@ -9,8 +9,8 @@
 </script>
 
 <article class="kit">
-	<!-- A rotina de relance: os produtos na ordem de uso. -->
-	<div class="photos" aria-hidden="true">
+	<!-- A rotina de relance: os produtos na ordem de uso, em pé na mesma prateleira. -->
+	<div class="shelf" aria-hidden="true">
 		{#each kit.steps as step (step.product.slug)}
 			<ProductImage image={step.product.image} name={step.product.name} decorative />
 		{/each}
@@ -44,39 +44,32 @@
 </article>
 
 <style>
-	/* O position: relative prende ao cartão os textos escondidos (visually-hidden), que são
+	/* O position: relative prende ao kit os textos escondidos (visually-hidden), que são
 	   absolutos: sem ele, num carrossel eles escapariam da rolagem e alargariam a página. */
 	.kit {
 		position: relative;
 		display: flex;
 		flex-direction: column;
 		height: 100%;
-		padding: 18px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-l);
-		background: var(--surface);
 	}
 
-	.photos {
+	.shelf {
 		display: grid;
-		grid-template-columns: repeat(5, 1fr);
-		gap: 4px;
-		margin: -4px -4px 14px;
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(0, 1fr);
+		gap: 6px;
+		padding: 0 4px;
+		border-bottom: 2px solid var(--ink);
 	}
 
-	.photos :global(.frame) {
-		padding: 4%;
-	}
-
-	.photos :global(.placeholder span) {
+	.shelf :global(.placeholder span) {
 		display: none;
 	}
 
 	h3 {
-		font-size: 1.25rem;
-		font-stretch: var(--wide);
-		font-weight: 640;
-		letter-spacing: -0.01em;
+		margin-top: 14px;
+		font-family: var(--font-display);
+		font-size: 1.375rem;
 	}
 
 	.description {
@@ -87,23 +80,25 @@
 
 	ol {
 		flex: 1;
-		margin: 14px 0 0;
+		margin: 12px 0 0;
 		padding: 0;
-		border-top: 1px solid var(--line);
 		list-style: none;
 	}
 
 	li {
 		display: grid;
-		grid-template-columns: 18px 1fr auto;
+		grid-template-columns: 20px 1fr auto;
 		align-items: baseline;
 		gap: 10px;
 		padding: 9px 0;
-		border-bottom: 1px solid var(--line);
+	}
+
+	li + li {
+		border-top: 1px solid var(--line);
 	}
 
 	.number {
-		font-stretch: var(--narrow);
+		font-family: var(--font-display);
 		font-weight: 700;
 		color: var(--beni);
 	}
@@ -139,11 +134,13 @@
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 12px;
-		margin-top: 14px;
-		font-weight: 600;
+		padding-top: 10px;
+		border-top: 2px solid var(--ink);
+		font-weight: 700;
 	}
 
 	.total .price {
+		font-family: var(--font-display);
 		font-size: 1.5rem;
 	}
 

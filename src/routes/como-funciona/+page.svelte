@@ -140,17 +140,18 @@
 	}
 
 	.payment {
-		display: grid;
-		gap: 12px;
 		margin: 24px 0 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.payment li {
-		padding: 20px;
-		border-radius: var(--radius);
-		background: var(--blush);
+		padding: 16px 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.payment li:last-child {
+		border-bottom: 1px solid var(--line);
 	}
 
 	.payment p {
@@ -178,7 +179,7 @@
 	.receipt-note {
 		margin-top: 12px;
 		padding-top: 12px;
-		border-top: 1.5px dashed var(--line-strong);
+		border-top: 1.5px dashed var(--line);
 		font-size: 0.875rem;
 		color: var(--ink-soft);
 	}
@@ -199,9 +200,8 @@
 	}
 
 	.closing {
-		padding: 32px 24px;
-		border-radius: var(--radius-l);
-		background: var(--blush);
+		padding-top: 28px;
+		border-top: 1px solid var(--line);
 	}
 
 	.actions {
@@ -216,13 +216,18 @@
 			margin-top: 56px;
 		}
 
+		/* Lado a lado, cada regra fica sob um fio de tinta, como os produtos na prateleira. */
 		.payment {
+			display: grid;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 20px;
+			gap: 32px;
 		}
 
-		.payment li {
-			padding: 28px;
+		.payment li,
+		.payment li:last-child {
+			padding: 16px 0 0;
+			border-top: 2px solid var(--ink);
+			border-bottom: none;
 		}
 
 		.values {
@@ -232,7 +237,7 @@
 		}
 
 		.closing {
-			padding: 56px;
+			padding-top: 40px;
 		}
 	}
 </style>

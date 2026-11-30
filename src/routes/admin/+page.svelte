@@ -25,44 +25,46 @@
 	<h1>Hoje</h1>
 	<p class="day">{formatStoreDay(new Date())}, no Japão</p>
 
-	<section aria-labelledby="fila-titulo">
-		<h2 id="fila-titulo" class="visually-hidden">Pedidos esperando uma ação</h2>
-		<!-- A fila do dia, na ordem do atendimento: responder, cobrar, comprar e postar. -->
-		<div class="queue">
-			<QueueTile
-				label="Responder com o orçamento"
-				hint="Nenhum pedido novo"
-				queue={dashboard.queue.received}
-				href={resolve('/admin/pedidos?status=received')}
-				needsAction
-			/>
-			<QueueTile
-				label="Aguardando pagamento"
-				hint="Nenhum orçamento em aberto"
-				queue={dashboard.queue.quoted}
-				href={resolve('/admin/pedidos?status=quoted')}
-			/>
-			<QueueTile
-				label="Comprar e postar"
-				hint="Nenhum pedido pago esperando"
-				queue={dashboard.queue.paid}
-				href={resolve('/admin/pedidos?status=paid')}
-				needsAction
-			/>
-		</div>
-	</section>
+	<div class="today">
+		<div class="side">
+			<section aria-labelledby="fila-titulo">
+				<h2 id="fila-titulo" class="visually-hidden">Pedidos esperando uma ação</h2>
+				<!-- A fila do dia, na ordem do atendimento: responder, cobrar, comprar e postar. -->
+				<div class="queue">
+					<QueueTile
+						label="Responder com o orçamento"
+						hint="Nenhum pedido novo"
+						queue={dashboard.queue.received}
+						href={resolve('/admin/pedidos?status=received')}
+						needsAction
+					/>
+					<QueueTile
+						label="Aguardando pagamento"
+						hint="Nenhum orçamento em aberto"
+						queue={dashboard.queue.quoted}
+						href={resolve('/admin/pedidos?status=quoted')}
+					/>
+					<QueueTile
+						label="Comprar e postar"
+						hint="Nenhum pedido pago esperando"
+						queue={dashboard.queue.paid}
+						href={resolve('/admin/pedidos?status=paid')}
+						needsAction
+					/>
+				</div>
+			</section>
 
-	<div class="columns">
-		<section aria-labelledby="compras-titulo">
-			<h2 id="compras-titulo">Lista de compras</h2>
-			<p class="note">Os produtos dos pedidos pagos, somados.</p>
-			<ShoppingList items={dashboard.shoppingList} />
-		</section>
+			<section aria-labelledby="compras-titulo">
+				<h2 id="compras-titulo">Lista de compras</h2>
+				<p class="note">Os produtos dos pedidos pagos, somados.</p>
+				<ShoppingList items={dashboard.shoppingList} />
+			</section>
+		</div>
 
 		<section aria-labelledby="recentes-titulo">
 			<div class="heading">
 				<h2 id="recentes-titulo">Últimos pedidos</h2>
-				<a href={resolve('/admin/pedidos')}>Ver todos</a>
+				<a class="text-link" href={resolve('/admin/pedidos')}>Ver todos</a>
 			</div>
 			{#if dashboard.recentOrders.length === 0}
 				<p class="note">Ainda não chegou nenhum pedido.</p>
@@ -72,7 +74,7 @@
 		</section>
 	</div>
 
-	<section aria-labelledby="periodo-titulo">
+	<section class="period" aria-labelledby="periodo-titulo">
 		<h2 id="periodo-titulo">Últimos {dashboard.periodDays} dias</h2>
 		<p class="note">
 			Pedidos feitos no período, comparados com os {dashboard.periodDays} dias anteriores. Os valores
@@ -105,7 +107,7 @@
 			/>
 		</div>
 
-		<div class="columns charts">
+		<div class="charts">
 			<div class="panel">
 				<h3 id="diario-titulo">Pedidos por dia</h3>
 				<p class="note">Dias no horário do Japão.</p>
@@ -132,12 +134,8 @@
 		color: var(--ink-soft);
 	}
 
-	section {
-		margin-top: 32px;
-	}
-
 	h2 {
-		font-size: 1.1875rem;
+		font-size: 1.375rem;
 	}
 
 	h3 {
@@ -150,10 +148,21 @@
 		color: var(--ink-soft);
 	}
 
-	.queue {
+	.today {
 		display: grid;
-		gap: 10px;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 36px;
 		margin-top: 20px;
+	}
+
+	.side {
+		display: grid;
+		gap: 36px;
+		align-content: start;
+	}
+
+	.queue {
+		border-top: 2px solid var(--ink);
 	}
 
 	.heading {
@@ -161,64 +170,59 @@
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 12px;
-		margin-bottom: 14px;
+		margin-bottom: 4px;
 	}
 
 	.heading a {
 		font-size: 0.9375rem;
-		font-weight: 600;
 	}
 
-	.columns {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 0 40px;
+	.period {
+		margin-top: 44px;
 	}
 
 	.stats {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 10px;
+		gap: 24px 16px;
 	}
 
 	.charts {
-		gap: 10px;
-		margin-top: 10px;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 36px;
+		margin-top: 36px;
 	}
 
 	.panel {
-		padding: 18px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--surface);
+		padding-top: 12px;
+		border-top: 2px solid var(--ink);
 	}
 
 	@media (min-width: 760px) {
-		.queue {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 16px;
-		}
-
 		.stats {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
-			gap: 16px;
+			gap: 24px;
+		}
+	}
+
+	@media (min-width: 960px) {
+		.today {
+			grid-template-columns: 340px minmax(0, 1fr);
+			gap: 36px 48px;
+			align-items: start;
 		}
 	}
 
 	@media (min-width: 1100px) {
-		section {
-			margin-top: 44px;
-		}
-
-		.columns {
-			grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-			align-items: start;
+		.period {
+			margin-top: 56px;
 		}
 
 		.charts {
 			grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-			gap: 16px;
-			margin-top: 16px;
+			gap: 48px;
+			margin-top: 40px;
 		}
 	}
 </style>

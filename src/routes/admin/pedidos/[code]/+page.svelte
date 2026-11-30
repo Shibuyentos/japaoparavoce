@@ -182,9 +182,7 @@
 			{#if order.status !== 'cancelled'}
 				<section aria-labelledby="andamento-titulo">
 					<h2 id="andamento-titulo">Andamento</h2>
-					<div class="panel">
-						<OrderProgress status={order.status} dates={order.dates} storeTime />
-					</div>
+					<OrderProgress status={order.status} dates={order.dates} storeTime />
 				</section>
 			{/if}
 		</div>
@@ -197,6 +195,7 @@
 					totals={order.totals}
 					lines={order.lines}
 					regionName={order.regionName}
+					paid={order.status === 'paid' || order.status === 'shipped'}
 				/>
 			</div>
 		</section>
@@ -243,18 +242,20 @@
 
 	h2 {
 		margin-bottom: 12px;
-		font-size: 1.1875rem;
+		font-size: 1.375rem;
 	}
 
+	/* A tarefa do momento é o único cartão branco da página; o resto fica direto no papel. */
 	.now {
-		padding: 20px 18px;
-		border: 1.5px solid var(--beni);
-		border-radius: var(--radius-l);
-		background: var(--surface);
+		padding: 20px;
+		border-left: 3px solid var(--beni);
+		background: var(--white);
+		box-shadow: var(--shadow-paper);
 	}
 
 	.now h2 {
 		margin-bottom: 4px;
+		font-size: 1.5rem;
 	}
 
 	.actions {
@@ -300,7 +301,7 @@
 		align-items: center;
 		gap: 6px;
 		min-height: 44px;
-		font-weight: 600;
+		font-weight: 700;
 	}
 
 	.tracking a :global(svg) {
@@ -309,14 +310,14 @@
 	}
 
 	.missing {
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--warn);
 	}
 
 	.feedback {
 		margin-top: 10px;
 		font-size: 0.9375rem;
-		font-weight: 650;
+		font-weight: 700;
 		color: var(--ok);
 	}
 
@@ -360,22 +361,16 @@
 
 	dl {
 		margin: 0;
-		padding: 4px 18px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--surface);
+		border-top: 1px solid var(--line);
 	}
 
 	dl div {
 		display: grid;
 		grid-template-columns: 100px minmax(0, 1fr);
 		gap: 12px;
-		padding: 11px 0;
+		padding: 10px 0;
+		border-bottom: 1px solid var(--line);
 		font-size: 0.9375rem;
-	}
-
-	dl div + div {
-		border-top: 1px solid var(--line);
 	}
 
 	dt {
@@ -384,20 +379,13 @@
 
 	dd {
 		margin: 0;
-		font-weight: 600;
+		font-weight: 700;
 		overflow-wrap: anywhere;
 	}
 
 	dd.note {
 		font-weight: 400;
 		white-space: pre-wrap;
-	}
-
-	.panel {
-		padding: 20px 18px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--surface);
 	}
 
 	@media (min-width: 560px) {

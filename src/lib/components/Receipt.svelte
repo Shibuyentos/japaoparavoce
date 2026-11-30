@@ -20,29 +20,32 @@
 <style>
 	/* A sombra fica no elemento de fora porque o recorte do papel esconderia uma sombra própria. */
 	.receipt {
-		filter: drop-shadow(0 1px 1px rgb(90 30 52 / 0.1)) drop-shadow(0 10px 16px rgb(90 30 52 / 0.1));
+		filter: drop-shadow(0 1px 2px rgb(42 24 32 / 0.16));
 	}
 
-	/* Borda de baixo serrilhada, como papel de recibo destacado. */
+	/* Borda de baixo serrilhada, como papel de recibo destacado. O papel também é a referência
+	   de posição do carimbo que a nota de um pedido pago recebe no canto de cima. */
 	.paper {
-		padding: 18px 18px 30px;
-		background: var(--surface);
+		position: relative;
+		padding: 18px 16px 28px;
+		background: var(--white);
 		font-variant-numeric: tabular-nums;
 		mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
 	}
 
 	.store {
-		margin-bottom: 12px;
-		padding-bottom: 12px;
-		border-bottom: 1.5px dashed var(--line-strong);
-		font-size: 0.875rem;
-		font-stretch: var(--wide);
-		font-weight: 650;
-		text-align: center;
+		margin-bottom: 10px;
+		padding-bottom: 10px;
+		border-bottom: 1.5px dashed var(--line);
+		font-family: var(--font-display);
+		font-size: 1.1875rem;
+		font-weight: 700;
+		line-height: 1.3;
 	}
 
 	.store span {
 		display: block;
+		margin-top: 2px;
 		font-size: 0.75rem;
 		font-weight: 400;
 		letter-spacing: 0.12em;
@@ -81,7 +84,7 @@
 	.paper :global(dd) {
 		flex: none;
 		margin: 0;
-		font-weight: 600;
+		font-weight: 700;
 		white-space: nowrap;
 	}
 </style>

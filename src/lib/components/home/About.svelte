@@ -5,17 +5,18 @@
 
 <section class="about" aria-labelledby="quem-titulo">
 	<div class="wrap layout">
+		<!-- O corredor de skincare está no topo da página; aqui entra a fachada da loja. -->
 		<figure>
 			<img
-				src="/images/site/corredor-840.webp"
-				srcset="/images/site/corredor-480.webp 480w, /images/site/corredor-840.webp 840w"
-				sizes="(min-width: 900px) 440px, 100vw"
-				width="840"
-				height="1493"
-				alt="Corredor de skincare de uma loja Don Quijote, com prateleiras cheias de produtos e etiquetas de preço"
+				src="/images/site/loja-1200.webp"
+				srcset="/images/site/loja-640.webp 640w, /images/site/loja-1200.webp 1200w"
+				sizes="(min-width: 1200px) 485px, (min-width: 900px) 40vw, 100vw"
+				width="1200"
+				height="900"
+				alt="Entrada de uma loja Don Quijote no Japão, com prateleiras cheias de produtos"
 				loading="lazy"
 			/>
-			<figcaption>Corredor de skincare de uma Don Quijote, no Japão.</figcaption>
+			<figcaption>Uma Don Quijote no Japão, uma das lojas onde eu compro pra você.</figcaption>
 		</figure>
 
 		<div class="text">
@@ -64,8 +65,6 @@
 		height: auto;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		object-position: center 60%;
-		border-radius: var(--radius-l);
 	}
 
 	figcaption {
@@ -90,26 +89,22 @@
 	.signature img {
 		width: 48px;
 		height: 48px;
-		border-radius: 50%;
-		box-shadow: 0 0 0 1px var(--line);
 	}
 
 	.signature strong {
 		display: block;
-		font-stretch: var(--wide);
-		font-weight: 650;
+		font-family: var(--font-display);
+		font-size: 1.0625rem;
+		font-weight: 700;
+		line-height: 1.3;
 		color: var(--ink);
 	}
 
 	@media (min-width: 900px) {
 		.layout {
-			grid-template-columns: 440px minmax(0, 1fr);
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 			gap: 72px;
 			align-items: center;
-		}
-
-		figure img {
-			aspect-ratio: 4 / 5;
 		}
 	}
 </style>

@@ -164,8 +164,11 @@
 		border-top: 1px solid var(--line);
 	}
 
+	/* A linha do zero é a prateleira em tinta: fica por cima das barras, que parecem apoiadas nela. */
 	.gridline:first-child {
-		border-color: var(--line);
+		z-index: 1;
+		border-top: 1.5px solid var(--ink);
+		pointer-events: none;
 	}
 
 	.gridline span {
@@ -182,7 +185,7 @@
 		position: absolute;
 		inset: 0;
 		display: flex;
-		border-radius: 6px;
+		border-radius: var(--radius);
 		touch-action: pan-y;
 	}
 
@@ -208,7 +211,7 @@
 	}
 
 	.active .bar {
-		filter: brightness(0.82);
+		background: var(--beni-deep);
 	}
 
 	.tooltip {
@@ -216,10 +219,12 @@
 		bottom: 100%;
 		left: 0;
 		margin-bottom: 6px;
-		padding: 5px 10px;
+		padding: 4px 10px;
+		border: 1.5px solid var(--ink);
 		border-radius: 4px;
-		background: var(--ink);
-		color: var(--white);
+		background: var(--white);
+		box-shadow: var(--shadow-paper);
+		color: var(--ink);
 		font-size: 12.5px;
 		line-height: 1.35;
 		white-space: nowrap;
@@ -266,12 +271,13 @@
 	}
 
 	details {
-		margin-top: 10px;
+		margin-top: 2px;
 		font-size: 14.5px;
 	}
 
 	summary {
 		width: fit-content;
+		padding: 11px 0;
 		font-weight: 700;
 		color: var(--beni);
 		cursor: pointer;
@@ -279,10 +285,10 @@
 
 	.table-scroll {
 		max-height: 240px;
-		margin-top: 8px;
 		overflow-y: auto;
 		border: 1px solid var(--line);
 		border-radius: var(--radius);
+		background: var(--white);
 	}
 
 	table {
@@ -298,12 +304,17 @@
 		border-bottom: 1px solid var(--line);
 	}
 
+	/* O fio de tinta sob o cabeçalho é sombra, não borda: com as bordas coladas, a borda da célula
+	   fixa rolaria junto com a tabela. */
 	th {
 		position: sticky;
 		top: 0;
-		background: var(--blush);
+		border-bottom: 0;
+		background: var(--white);
+		box-shadow: inset 0 -1.5px 0 var(--ink);
 		font-size: 13px;
-		color: var(--ink-soft);
+		font-weight: 700;
+		color: var(--ink);
 	}
 
 	.number {

@@ -4,6 +4,7 @@
 	import PriceTag from '#lib/components/PriceTag.svelte';
 	import ProductGrid from '#lib/components/ProductGrid.svelte';
 	import ProductImage from '#lib/components/ProductImage.svelte';
+	import Receipt from '#lib/components/Receipt.svelte';
 	import Seal from '#lib/components/Seal.svelte';
 	import { resolve } from '$app/paths';
 	import { STORE_NAME } from '#lib/config.ts';
@@ -30,6 +31,7 @@
 	</nav>
 
 	<article class="product">
+		<!-- Como na vitrine, o produto fica em pé sobre a linha e a etiqueta de preço pende dela. -->
 		<div class="photo">
 			<!-- A chave recria a foto ao trocar de produto: sem ela, uma foto que falhou no produto
 			     anterior deixaria o substituto na tela. -->
@@ -76,46 +78,56 @@
 				<AddToCartButton kind="product" slug={product.slug} />
 			</div>
 
+			<!-- É a mesma conta do carrinho, então aparece no mesmo papel de nota. -->
 			<section class="estimate" aria-labelledby="estimativa-titulo">
 				<h2 id="estimativa-titulo">Num pedido só com ele</h2>
-				<dl>
-					<div>
-						<dt>Produto</dt>
-						<dd class="price">{formatJpy(estimate.totals.productsJpy)}</dd>
-					</div>
-					<div>
-						<dt>Frete interno e taxa de serviço</dt>
-						<dd class="price">
-							{formatJpy(estimate.charges.domesticShippingJpy + estimate.charges.serviceFeeJpy)}
-						</dd>
-					</div>
-					<div>
-						<dt>
-							Frete EMS para {estimate.regionName}
-							<span>caixa de até {formatWeight(estimate.totals.weightGrams)}</span>
-						</dt>
-						<dd class="price">
-							{estimate.charges.internationalShippingJpy === null
-								? 'a combinar'
-								: formatJpy(estimate.charges.internationalShippingJpy)}
-						</dd>
-					</div>
-					<div class="total">
-						<dt>Total estimado</dt>
-						<dd>
-							<span class="price">{formatJpy(estimate.totals.totalJpy)}</span>
-							<span class="brl">
-								<span aria-hidden="true">≈</span><span class="visually-hidden">aproximadamente</span
-								>
-								{formatBrl(estimate.totals.totalBrlCents)}
-							</span>
-						</dd>
-					</div>
-				</dl>
-				<p class="note">
-					Frete e taxa são por pedido: com mais produtos na mesma caixa, eles se dividem entre
-					todos. A região de entrega muda no <a href={resolve('/carrinho')}>carrinho</a>.
-				</p>
+				<div class="receipt">
+					<Receipt>
+						<dl>
+							<div>
+								<dt><span>Produto</span></dt>
+								<dd class="price">{formatJpy(estimate.totals.productsJpy)}</dd>
+							</div>
+							<div>
+								<dt><span>Frete interno e taxa de serviço</span></dt>
+								<dd class="price">
+									{formatJpy(estimate.charges.domesticShippingJpy + estimate.charges.serviceFeeJpy)}
+								</dd>
+							</div>
+							<div>
+								<dt>
+									<span>
+										Frete EMS para {estimate.regionName}
+										<span class="detail">
+											caixa de até {formatWeight(estimate.totals.weightGrams)}
+										</span>
+									</span>
+								</dt>
+								<dd class="price">
+									{estimate.charges.internationalShippingJpy === null
+										? 'a combinar'
+										: formatJpy(estimate.charges.internationalShippingJpy)}
+								</dd>
+							</div>
+							<div class="total">
+								<dt><span>Total estimado</span></dt>
+								<dd>
+									<span class="price">{formatJpy(estimate.totals.totalJpy)}</span>
+									<span class="brl">
+										<span aria-hidden="true">≈</span><span class="visually-hidden"
+											>aproximadamente</span
+										>
+										{formatBrl(estimate.totals.totalBrlCents)}
+									</span>
+								</dd>
+							</div>
+						</dl>
+						<p class="note">
+							Frete e taxa são por pedido: com mais produtos na mesma caixa, eles se dividem entre
+							todos. A região de entrega muda no <a href={resolve('/carrinho')}>carrinho</a>.
+						</p>
+					</Receipt>
+				</div>
 			</section>
 
 			<dl class="facts">
@@ -172,29 +184,40 @@
 
 	.product {
 		display: grid;
-		gap: 24px;
 	}
 
+	/* No celular a foto vai de uma borda à outra da tela, e a linha de baixo dela é a prateleira. */
 	.photo {
 		position: relative;
-		overflow: hidden;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-l);
+		margin: 0 calc(var(--gutter) * -1);
+		padding: 0 40px;
+		border-bottom: 2px solid var(--ink);
 	}
 
 	.limited {
 		position: absolute;
-		top: 12px;
-		left: 12px;
+		top: 8px;
+		left: var(--gutter);
 		padding: 4px 10px;
-		border-radius: 6px;
-		background: var(--beni);
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: var(--surface);
+		background: var(--tag-yellow);
+		font-size: 0.875rem;
+		font-weight: 700;
+		color: var(--ink);
+		transform: rotate(-3deg);
+	}
+
+	/* No celular a etiqueta pende da prateleira da foto, antes do nome, como na vitrine. */
+	.info {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.price-block {
+		order: -1;
 	}
 
 	h1 {
+		margin-top: 18px;
 		font-size: clamp(1.5rem, 5.6vw, 2.125rem);
 		line-height: 1.15;
 	}
@@ -205,23 +228,19 @@
 		color: var(--ink-soft);
 	}
 
-	.price-block {
-		margin-top: 20px;
-	}
-
 	.checked {
 		display: flex;
 		align-items: center;
 		gap: 12px;
 		max-width: 48ch;
-		margin-top: 14px;
+		margin-top: 16px;
 		font-size: 0.875rem;
 		color: var(--ink-soft);
 	}
 
 	.checked strong {
 		display: block;
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--ink);
 	}
 
@@ -241,49 +260,39 @@
 	}
 
 	.estimate {
-		margin-top: 28px;
-		padding: 18px;
-		border-radius: var(--radius);
-		background: var(--blush);
+		margin-top: 36px;
 	}
 
 	.estimate h2 {
+		font-size: 1.25rem;
+	}
+
+	.receipt {
+		max-width: 440px;
+		margin-top: 12px;
+	}
+
+	.estimate dd {
 		font-size: 1rem;
-		font-stretch: 100%;
-		font-weight: 650;
-		letter-spacing: 0;
 	}
 
-	.estimate dl {
-		margin: 10px 0 0;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.estimate dl div {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 16px;
-		padding: 5px 0;
-		font-size: 0.9375rem;
-	}
-
-	.estimate dt span {
+	.detail {
 		display: block;
 		font-size: 0.8125rem;
 		color: var(--ink-soft);
 	}
 
-	.estimate dd {
-		margin: 0;
-		font-size: 1rem;
+	/* O total fecha a nota em serifada, abaixo da linha forte. */
+	.estimate .total {
+		margin-top: 8px;
+		padding-top: 12px;
+		border-top: 2px solid var(--ink);
+		font-family: var(--font-display);
+		font-size: 1.125rem;
 	}
 
-	.estimate .total {
-		margin-top: 6px;
-		padding-top: 10px;
-		border-top: 1.5px solid var(--ink);
-		font-weight: 650;
+	.estimate .total dt::after {
+		border-bottom-color: transparent;
 	}
 
 	.estimate .total dd {
@@ -291,24 +300,28 @@
 	}
 
 	.estimate .total .price {
-		font-size: 1.375rem;
+		font-size: 1.5rem;
+		line-height: 1.15;
 	}
 
 	.brl {
 		display: block;
+		font-family: var(--font-body);
 		font-size: 0.875rem;
 		font-weight: 500;
 		color: var(--ink-soft);
 	}
 
-	.estimate .note {
-		margin-top: 10px;
+	.note {
+		margin-top: 14px;
+		padding-top: 12px;
+		border-top: 1.5px dashed var(--line);
 		font-size: 0.8125rem;
 		color: var(--ink-soft);
 	}
 
 	.facts {
-		margin: 28px 0 0;
+		margin: 32px 0 0;
 		border-top: 1px solid var(--line);
 	}
 
@@ -318,7 +331,7 @@
 	}
 
 	.facts dt {
-		font-weight: 650;
+		font-weight: 700;
 	}
 
 	.facts dd {
@@ -370,6 +383,23 @@
 		.photo {
 			position: sticky;
 			top: calc(var(--header-height) + 24px);
+			margin: 0;
+			padding: 0 48px;
+		}
+
+		.limited {
+			left: 0;
+		}
+
+		h1 {
+			margin-top: 0;
+		}
+
+		/* Na tela larga a etiqueta pende de uma linha própria, abaixo da descrição. */
+		.price-block {
+			order: 0;
+			margin-top: 24px;
+			border-top: 2px solid var(--ink);
 		}
 
 		.add {

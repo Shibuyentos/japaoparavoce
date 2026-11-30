@@ -42,12 +42,12 @@
 					{step.title}
 					<span class="visually-hidden">{done ? '(feito)' : '(ainda não aconteceu)'}</span>
 				</h3>
+				<p>{step.text}</p>
 				{#if done && date}
 					<p class="when">
 						{#if storeTime}{formatDateTime(date)}{:else}<LocalDate {date} />{/if}
 					</p>
 				{/if}
-				<p>{step.text}</p>
 			</div>
 		</li>
 	{/each}
@@ -63,9 +63,9 @@
 	li {
 		position: relative;
 		display: grid;
-		grid-template-columns: 56px 1fr;
+		grid-template-columns: 50px 1fr;
 		gap: 14px;
-		padding-bottom: 22px;
+		padding-bottom: 18px;
 		color: var(--ink-soft);
 	}
 
@@ -73,17 +73,27 @@
 		padding-bottom: 0;
 	}
 
-	/* A linha que liga um passo ao seguinte: cheia até onde o pedido chegou, tracejada depois. */
+	/* A linha que liga os passos: cheia até o próximo passo do pedido, tracejada depois. Ela sai
+	   de baixo de cada marca e chega à marca seguinte, que no passo por fazer começa mais abaixo. */
 	li:not(:last-child)::before {
 		content: '';
 		position: absolute;
-		top: 54px;
-		bottom: 2px;
-		left: 27px;
-		border-left: 1.5px dashed var(--sakura);
+		top: 40px;
+		bottom: -11px;
+		left: 24px;
+		border-left: 2px dashed var(--sakura);
+	}
+
+	li.done::before {
+		top: 52px;
 	}
 
 	li.done:not(:last-child):has(+ li.done)::before {
+		bottom: 0;
+	}
+
+	li.done:not(:last-child):has(+ li.done)::before,
+	li.done:not(:last-child):has(+ li.next)::before {
 		border-left-style: solid;
 		border-left-color: var(--beni);
 	}
@@ -91,29 +101,29 @@
 	.mark {
 		display: flex;
 		justify-content: center;
-		padding-top: 2px;
 	}
 
+	/* O círculo do passo por fazer fica na altura do centro do carimbo dos passos feitos. */
 	.pending {
-		width: 34px;
-		height: 34px;
-		margin-top: 8px;
-		border: 1.5px dashed var(--sakura);
+		width: 28px;
+		height: 28px;
+		margin-top: 11px;
+		border: 2px solid var(--sakura);
 		border-radius: 50%;
 		background: var(--paper);
 	}
 
 	.next .pending {
-		border: 2px solid var(--beni);
+		border-color: var(--beni);
+		box-shadow: 0 0 0 4px var(--blush);
 	}
 
 	.text {
-		padding-top: 12px;
+		padding-top: 14px;
 	}
 
 	h3 {
 		font-size: 1rem;
-		color: var(--ink-soft);
 	}
 
 	.done h3,
@@ -121,15 +131,14 @@
 		color: var(--ink);
 	}
 
-	.when {
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: var(--beni);
-	}
-
 	p {
 		margin-top: 2px;
 		font-size: 0.9375rem;
 		text-wrap: pretty;
+	}
+
+	.when {
+		font-size: 0.8125rem;
+		font-variant-numeric: tabular-nums;
 	}
 </style>

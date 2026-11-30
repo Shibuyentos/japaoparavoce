@@ -15,7 +15,7 @@
 		padding: 2px 10px 2px 8px;
 		border-radius: 999px;
 		font-size: 0.8125rem;
-		font-weight: 600;
+		font-weight: 700;
 		line-height: 1.5;
 		white-space: nowrap;
 	}
