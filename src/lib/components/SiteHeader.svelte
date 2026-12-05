@@ -4,7 +4,7 @@
 	import UserRound from '@lucide/svelte/icons/user-round';
 	import X from '@lucide/svelte/icons/x';
 	import { afterNavigate } from '$app/navigation';
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { INSTAGRAM_HANDLE, INSTAGRAM_URL, STORE_NAME } from '#lib/config.ts';
 	import { countLabel } from '#lib/format.ts';
@@ -49,7 +49,7 @@
 <header class="site-header">
 	<div class="wrap bar">
 		<a class="brand" href={resolve('/')}>
-			<img src="/images/site/icone-192.webp" alt="" width="36" height="36" />
+			<img src={asset('images/site/icone-192.webp')} alt="" width="36" height="36" />
 			<span>{STORE_NAME}</span>
 		</a>
 

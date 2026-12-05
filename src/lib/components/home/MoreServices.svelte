@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
+	import type { AssetPath } from '$app/types';
 	import InstagramIcon from '#lib/components/InstagramIcon.svelte';
 	import { INSTAGRAM_URL } from '#lib/config.ts';
 
@@ -32,7 +33,11 @@
 			<ul>
 				{#each categories as category (category.name)}
 					<li>
-						<img src="/images/site/{category.image}" alt={category.alt} loading="lazy" />
+						<img
+							src={asset(`images/site/${category.image}` as AssetPath)}
+							alt={category.alt}
+							loading="lazy"
+						/>
 						<span>{category.name}</span>
 					</li>
 				{/each}

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import LogOut from '@lucide/svelte/icons/log-out';
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { STORE_NAME } from '#lib/config.ts';
 	import type { LayoutProps } from './$types';
@@ -29,7 +29,7 @@
 		<header>
 			<div class="wrap bar">
 				<a class="brand" href={resolve('/admin')}>
-					<img src="/images/site/icone-192.webp" alt="" width="32" height="32" />
+					<img src={asset('images/site/icone-192.webp')} alt="" width="32" height="32" />
 					Painel
 				</a>
 

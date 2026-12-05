@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { INSTAGRAM_HANDLE, INSTAGRAM_URL, STORE_NAME } from '#lib/config.ts';
 	import InstagramIcon from './InstagramIcon.svelte';
 
@@ -36,7 +36,13 @@
 		<div class="top">
 			<div class="about">
 				<p class="name">
-					<img src="/images/site/icone-192.webp" alt="" width="48" height="48" loading="lazy" />
+					<img
+						src={asset('images/site/icone-192.webp')}
+						alt=""
+						width="48"
+						height="48"
+						loading="lazy"
+					/>
 					<span>
 						{STORE_NAME}
 						<!-- O nome da loja em japonês: "do Japão para você". -->

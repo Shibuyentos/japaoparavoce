@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import InstagramIcon from '#lib/components/InstagramIcon.svelte';
 	import { INSTAGRAM_HANDLE, INSTAGRAM_URL, STORE_NAME } from '#lib/config.ts';
 </script>
@@ -8,8 +9,8 @@
 		<!-- O corredor de skincare está no topo da página; aqui entra a fachada da loja. -->
 		<figure>
 			<img
-				src="/images/site/loja-1200.webp"
-				srcset="/images/site/loja-640.webp 640w, /images/site/loja-1200.webp 1200w"
+				src={asset('images/site/loja-1200.webp')}
+				srcset={`${asset('images/site/loja-640.webp')} 640w, ${asset('images/site/loja-1200.webp')} 1200w`}
 				sizes="(min-width: 1200px) 485px, (min-width: 900px) 40vw, 100vw"
 				width="1200"
 				height="900"
@@ -32,7 +33,13 @@
 			</p>
 
 			<div class="signature">
-				<img src="/images/site/icone-192.webp" alt="" width="48" height="48" loading="lazy" />
+				<img
+					src={asset('images/site/icone-192.webp')}
+					alt=""
+					width="48"
+					height="48"
+					loading="lazy"
+				/>
 				<span>
 					<strong>{STORE_NAME}</strong>
 					{INSTAGRAM_HANDLE}

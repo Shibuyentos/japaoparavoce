@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 
 	let { productCount }: { productCount: number } = $props();
 
@@ -41,8 +41,8 @@
 			<!-- A foto fica "em pé" na primeira prateleira da página, como os produtos da vitrine. -->
 			<figure>
 				<img
-					src="/images/site/corredor-840.webp"
-					srcset="/images/site/corredor-480.webp 480w, /images/site/corredor-840.webp 840w"
+					src={asset('images/site/corredor-840.webp')}
+					srcset={`${asset('images/site/corredor-480.webp')} 480w, ${asset('images/site/corredor-840.webp')} 840w`}
 					sizes="(min-width: 960px) 420px, 100vw"
 					width="840"
 					height="1493"

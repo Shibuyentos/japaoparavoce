@@ -3,7 +3,7 @@ import type { CategoryWithCount, KitSummary, ProductSummary, StoreFees } from '#
 import { db } from './db';
 import { categories, kitItems, kits, products } from './db/schema';
 import { jpyToBrlCents } from './pricing';
-import { normalizeSearchText } from './search';
+import { normalizeSearchText } from '#lib/search.ts';
 
 export async function getStoreSettings() {
 	const settings = await db.query.storeSettings.findFirst();
@@ -76,6 +76,17 @@ export async function listProducts({ categorySlug, search }: ProductFilters) {
 		.orderBy(asc(sql`lower(${products.name})`));
 
 	return withBrlPrices(rows);
+}
+
+// O texto de busca de cada produto ativo, para a versão estática filtrar a vitrine no navegador
+// com as mesmas regras da busca no banco.
+export async function listProductSearchTexts(): Promise<Record<string, string>> {
+	const rows = await db
+		.select({ slug: products.slug, searchText: products.searchText })
+		.from(products)
+		.where(eq(products.isActive, true));
+
+	return Object.fromEntries(rows.map(({ slug, searchText }) => [slug, searchText]));
 }
 
 // Edições limitadas primeiro, depois os produtos cadastrados mais recentemente.
