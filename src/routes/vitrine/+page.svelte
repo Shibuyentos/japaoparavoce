@@ -1,34 +1,66 @@
 <script lang="ts">
 	import Search from '@lucide/svelte/icons/search';
+	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import CategoryTabs from '#lib/components/CategoryTabs.svelte';
 	import InstagramIcon from '#lib/components/InstagramIcon.svelte';
 	import ProductGrid from '#lib/components/ProductGrid.svelte';
 	import { INSTAGRAM_URL, STORE_NAME } from '#lib/config.ts';
 	import { countLabel } from '#lib/format.ts';
 	import { vitrineHref } from '#lib/links.ts';
+	import { normalizeSearchText } from '#lib/search.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
+	const MAX_SEARCH_LENGTH = 80;
+
+	// A versão estática (sem servidor) recebe todos os produtos e filtra aqui, com a URL do
+	// navegador. Até a página abrir, mostra o mesmo que veio no HTML gerado no build.
+	let mounted = $state(false);
+	onMount(() => (mounted = true));
+
+	const view = $derived.by(() => {
+		const { searchTexts } = data;
+		if (!searchTexts || !mounted) {
+			return { activeCategory: data.activeCategory, search: data.search, products: data.products };
+		}
+
+		const params = page.url.searchParams;
+		const requestedCategory = params.get('categoria');
+		const activeCategory =
+			data.categories.find((category) => category.slug === requestedCategory)?.slug ?? null;
+		const search = (params.get('busca') ?? '').slice(0, MAX_SEARCH_LENGTH);
+		const words = normalizeSearchText(search).split(' ').filter(Boolean);
+
+		const products = data.products.filter(
+			(product) =>
+				(!activeCategory || product.categorySlug === activeCategory) &&
+				words.every((word) => searchTexts[product.slug]?.includes(word))
+		);
+
+		return { activeCategory, search, products };
+	});
+
 	// Acompanha a URL (voltar/avançar, links), mas pode ser editado enquanto a pessoa digita.
-	let search = $derived(data.search);
+	let search = $derived(view.search);
 
 	// Cada letra dispara uma navegação; o SvelteKit descarta as que ficaram para trás,
 	// então o resultado exibido sempre corresponde ao que está no campo.
 	function updateSearch() {
-		goto(vitrineHref(data.activeCategory, search), {
+		goto(vitrineHref(view.activeCategory, search), {
 			replace: true,
 			reset: false
 		});
 	}
 
-	const isFiltered = $derived(data.activeCategory !== null || data.search.trim() !== '');
+	const isFiltered = $derived(view.activeCategory !== null || view.search.trim() !== '');
 
 	const resultLabel = $derived(
 		isFiltered
-			? countLabel(data.products.length, 'produto encontrado', 'produtos encontrados')
-			: countLabel(data.products.length, 'produto', 'produtos')
+			? countLabel(view.products.length, 'produto encontrado', 'produtos encontrados')
+			: countLabel(view.products.length, 'produto', 'produtos')
 	);
 </script>
 
@@ -65,15 +97,15 @@
 		<form
 			class="search"
 			method="GET"
-			action="/vitrine"
+			action={vitrineHref(null)}
 			role="search"
 			onsubmit={(event) => {
 				event.preventDefault();
 				updateSearch();
 			}}
 		>
-			{#if data.activeCategory}
-				<input type="hidden" name="categoria" value={data.activeCategory} />
+			{#if view.activeCategory}
+				<input type="hidden" name="categoria" value={view.activeCategory} />
 			{/if}
 			<label class="visually-hidden" for="busca">Buscar produto ou marca</label>
 			<Search aria-hidden="true" />
@@ -91,7 +123,7 @@
 
 		<CategoryTabs
 			categories={data.categories}
-			active={data.activeCategory}
+			active={view.activeCategory}
 			hrefFor={(slug) => vitrineHref(slug, search)}
 			keepScroll
 		/>
@@ -99,9 +131,9 @@
 
 	<p class="result-count" role="status">{resultLabel}</p>
 
-	{#if data.products.length > 0}
+	{#if view.products.length > 0}
 		<h2 class="visually-hidden">Produtos</h2>
-		<ProductGrid products={data.products} eagerCount={4} />
+		<ProductGrid products={view.products} eagerCount={4} />
 	{:else}
 		<div class="empty">
 			<h2>Não encontrei esse produto na vitrine</h2>

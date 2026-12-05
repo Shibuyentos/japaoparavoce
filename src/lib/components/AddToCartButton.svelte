@@ -2,6 +2,7 @@
 	import Check from '@lucide/svelte/icons/check';
 	import Plus from '@lucide/svelte/icons/plus';
 	import { enhance, type SubmitFunction } from '$app/forms';
+	import { STATIC_DEMO } from '#lib/demo.ts';
 
 	type Props = {
 		kind: 'product' | 'kit';
@@ -20,8 +21,15 @@
 
 	// Com JavaScript a pessoa continua na página onde está e só o contador do cabeçalho muda.
 	// Sem JavaScript o formulário é enviado normalmente e o navegador abre o carrinho.
-	const submit: SubmitFunction = () => {
+	const submit: SubmitFunction = ({ cancel }) => {
 		errorMessage = '';
+
+		// A versão estática não tem servidor para guardar o carrinho.
+		if (STATIC_DEMO) {
+			cancel();
+			errorMessage = 'Nesta versão de demonstração o carrinho ainda não funciona.';
+			return;
+		}
 
 		return async ({ result, update }) => {
 			if (result.type === 'failure') {

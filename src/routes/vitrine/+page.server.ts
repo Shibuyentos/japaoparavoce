@@ -1,10 +1,19 @@
-import { listCategories, listProducts } from '#lib/server/catalog.ts';
+import { STATIC_DEMO } from '#lib/demo.ts';
+import { listCategories, listProducts, listProductSearchTexts } from '#lib/server/catalog.ts';
 import type { PageServerLoad } from './$types';
 
 const MAX_SEARCH_LENGTH = 80;
 
+// Na versão estática a página é gerada no build, com todos os produtos, e o filtro roda no navegador.
+export const prerender = STATIC_DEMO;
+
 export const load: PageServerLoad = async ({ url }) => {
 	const categories = await listCategories();
+
+	if (STATIC_DEMO) {
+		const [products, searchTexts] = await Promise.all([listProducts({}), listProductSearchTexts()]);
+		return { categories, activeCategory: null, search: '', products, searchTexts };
+	}
 
 	// Categoria desconhecida (link antigo, slug digitado errado) mostra a vitrine inteira.
 	const requestedCategory = url.searchParams.get('categoria');
@@ -16,5 +25,5 @@ export const load: PageServerLoad = async ({ url }) => {
 
 	const products = await listProducts({ categorySlug: activeCategory ?? undefined, search });
 
-	return { categories, activeCategory, search, products };
+	return { categories, activeCategory, search, products, searchTexts: null };
 };

@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
+	import type { AssetPath } from '$app/types';
+
 	type Props = {
 		image: string | null;
 		name: string;
@@ -17,7 +20,7 @@
 <div class="frame">
 	{#if image && !failed}
 		<img
-			src="/images/products/{image}"
+			src={asset(`images/products/${image}` as AssetPath)}
 			alt={decorative ? '' : name}
 			loading={eager ? 'eager' : 'lazy'}
 			decoding="async"

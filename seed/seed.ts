@@ -3,7 +3,7 @@ import { createClient } from '@libsql/client';
 import { drizzle } from 'drizzle-orm/libsql';
 import * as schema from '../src/lib/server/db/schema.ts';
 import type { PriceType } from '../src/lib/server/db/schema.ts';
-import { productSearchText } from '../src/lib/server/search.ts';
+import { productSearchText } from '../src/lib/search.ts';
 
 type SeedCatalog = {
 	settings: { domesticShippingJpy: number; serviceFeeJpy: number; brlCentsPerHundredJpy: number };

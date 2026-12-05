@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { STATIC_DEMO } from '#lib/demo.ts';
 import { readCart } from '#lib/server/cart.ts';
 import { findProductBySlug, listProducts } from '#lib/server/catalog.ts';
 import { quoteCart } from '#lib/server/orders.ts';
@@ -6,6 +7,9 @@ import { listShippingRegions } from '#lib/server/shipping.ts';
 import type { PageServerLoad } from './$types';
 
 const RELATED_COUNT = 5;
+
+// Na versão estática a página é gerada no build.
+export const prerender = STATIC_DEMO;
 
 export const load: PageServerLoad = async ({ params, cookies }) => {
 	const product = await findProductBySlug(params.slug);

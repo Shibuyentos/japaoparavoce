@@ -80,3 +80,13 @@ ORIGIN=http://localhost:3000 node --env-file=.env build
 ```
 
 `ORIGIN` é o endereço público do site. O SvelteKit compara esse valor com a origem de cada formulário enviado (proteção contra CSRF); sem ele, adicionar produtos ao pedido e enviar o pedido respondem 403.
+
+## Versão de demonstração (GitHub Pages)
+
+A cada push na `main`, o workflow `.github/workflows/pages.yml` monta o banco com o seed e gera uma versão estática só com as páginas públicas (início, vitrine, produtos, como funciona e endereço no Japão), publicada em <https://shibuyentos.github.io/japaoparavoce/>. A busca e as categorias da vitrine rodam no navegador; carrinho, conta e painel precisam do servidor e não funcionam lá.
+
+Para gerar a mesma versão localmente:
+
+```sh
+VITE_STATIC_DEMO=1 BASE_PATH=/japaoparavoce npm run build
+```

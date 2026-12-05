@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import type { Snippet } from 'svelte';
 
 	type Props = {
@@ -12,7 +13,7 @@
 
 <div class="wrap">
 	<div class="auth">
-		<img src="/images/site/icone-192.webp" alt="" width="56" height="56" />
+		<img src={asset('images/site/icone-192.webp')} alt="" width="56" height="56" />
 		<h1>{title}</h1>
 		{#if subtitle}
 			<p class="subtitle">{subtitle}</p>
